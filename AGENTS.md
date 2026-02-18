@@ -1,5 +1,15 @@
 # Agent Learnings
 
+## Project Bootstrap Notes (TODO Context)
+
+- **ContextEvents.ts does NOT exist initially** - must create `src/events/ContextEvents.ts` before any slice
+- **assertNotEmpty** lives in `src/util/assertions.ts` (templates may reference `src/common/assertions.ts` incorrectly)
+- **requireRestaurantAccess** does not exist in this project - use only `requireUser` in routes
+- **git repo not initialized** - must `git init` and make initial commit before branching
+- **npm install required** before `npm run build` in a fresh clone (no node_modules committed)
+- **Simple state-change slices** with no business rule conflicts: use empty state `{}` and no evolve logic needed
+- **Event naming**: slice.json "Todo list created" → TypeScript type `TodoListCreated` (PascalCase)
+
 ## Core Principles
 
 ### Source of Truth
