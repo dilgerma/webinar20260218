@@ -108,6 +108,11 @@ Key rules:
 - pongoSingleStreamProjection uses `event.metadata.streamName` as document ID
 - Always verify ALL events from slice.json spec are in the `canHandle` array - auto-generated code may be incomplete
 - Pre-generated projections may handle only some events; check canHandle covers all required events
+- `PostgreSQLProjectionSpec.for({ projection, connectionString })` - pass `connectionString` not `pool`
+- `PostgreSQLProjectionAssert` receives `{ pool, connectionString }` - create a new Knex instance from `connectionString` for assertions
+- Flyway migrations: check `ls supabase/migrations/` for existing files; use `V{N}__tablename.sql` naming
+- This TODO project does NOT use `restaurant_id` - keep tables minimal per slice.json field definitions
+- `postgreSQLRawSQLProjection` from `@event-driven-io/emmett-postgresql`; `sql` from `@event-driven-io/dumbo`
 
 ### AUTOMATION Slice (see `/automation-slice` skill)
 Key rules:

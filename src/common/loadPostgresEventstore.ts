@@ -1,6 +1,7 @@
 import {getPostgreSQLEventStore} from "@event-driven-io/emmett-postgresql";
 import {projections} from "@event-driven-io/emmett";
 import {postgresUrl} from "./db";
+import {TodoListProjection} from "../slices/todolist/TodoListProjection";
 
 export const findEventstore = async () => {
 
@@ -9,6 +10,7 @@ export const findEventstore = async () => {
             autoMigration: "CreateOrUpdate"
         },
         projections: projections.inline([
+            TodoListProjection,
         ]),
 
     });

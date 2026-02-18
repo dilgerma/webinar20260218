@@ -25,3 +25,27 @@
   - State for simple create commands can be empty {} since no duplicate/conflict checks needed
   - npm install required before npm run build (fresh project, no node_modules)
 ---
+>>> Iteration 2
+
+## [2026-02-18] - Todo List (STATE_VIEW)
+
+- Created feature/todolist branch
+- Created supabase/migrations/V1__todo_lists.sql with todo_lists table (list_id PK, name)
+- Created src/slices/todolist/TodoListProjection.ts - projects TodoListCreated events to todo_lists table
+- Registered TodoListProjection in src/common/loadPostgresEventstore.ts
+- Created src/slices/todolist/routes.ts with GET /api/query/todo-lists endpoint
+- Created src/slices/todolist/TodoList.test.ts with 2 integration tests using Testcontainers + Flyway
+- Created src/slices/todolist/ui-prompt.md
+- Build passes, 4/4 tests pass (2 existing + 2 new)
+- Updated .slices/index.json status to Done
+
+**Learnings for future iterations:**
+  - STATE_VIEW slice: projection file + migration + routes.ts + test file
+  - postgreSQLRawSQLProjection from @event-driven-io/emmett-postgresql, sql from @event-driven-io/dumbo
+  - PostgreSQLProjectionSpec.for({ projection, connectionString }) - NOT { projection, pool }
+  - PostgreSQLProjectionAssert receives { pool, connectionString } - use connectionString to create knex for assertions
+  - Flyway migration naming: V1__tablename.sql (check existing files with ls supabase/migrations/)
+  - No restaurant_id needed in this simple TODO app - keep tables minimal per slice.json fields
+  - Projection registered in loadPostgresEventstore.ts (inline projections array)
+  - Routes auto-discovered from src/slices/**/routes.ts - no manual registration needed
+---
