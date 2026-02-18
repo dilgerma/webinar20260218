@@ -5,5 +5,13 @@ export type TodoListCreated = Event<'TodoListCreated', {
     name: string;
 }>;
 
+export type ItemAdded = Event<'ItemAdded', {
+    listId: string;
+    itemId: string;
+    title: string;
+    description: string;
+}>;
+
 export type ContextEvents =
-    | TodoListCreated;
+    | TodoListCreated
+    | ItemAdded;

@@ -49,3 +49,8 @@
   - Projection registered in loadPostgresEventstore.ts (inline projections array)
   - Routes auto-discovered from src/slices/**/routes.ts - no manual registration needed
 ---
+>>> Iteration 3
+All slices in index.json have status "Created" or "Done" - none have status "planned". According to the instructions, if no slice has status "planned", I should reply with:
+
+<promise>NO_TASKS</promise>
+>>> Iteration 4
