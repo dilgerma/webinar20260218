@@ -4,6 +4,9 @@
 - Template routes.ts uses requireRestaurantAccess which does not exist - use requireUser directly
 - No git repo initially - must init before branching
 - npm run build requires `npm install` first (node_modules not committed)
+- "Created" status in index.json means "planned" - treat it as a task to implement
+- thenThrows() for business rule errors: throw new Error("code") in decide(), test with .thenThrows(Error, (e) => e.message === 'code')
+- State for business rule validation: track counts/sets in AddItemState, evolve function increments on each event
 
 >>> Iteration 1
 
@@ -54,3 +57,22 @@ All slices in index.json have status "Created" or "Done" - none have status "pla
 
 <promise>NO_TASKS</promise>
 >>> Iteration 4
+
+## [2026-02-18] - Add Item (STATE_CHANGE)
+
+- Created feature/additem branch from main
+- Added ItemAdded event type to src/events/ContextEvents.ts
+- Created src/slices/additem/AddItemCommand.ts with state tracking (itemCount) and business rule: max 3 items
+- Created src/slices/additem/AddItem.test.ts with 2 test scenarios (success + error for 3-item limit)
+- Created src/slices/additem/routes.ts with POST /api/additem/:id endpoint and error mapping
+- Created src/slices/additem/ui-prompt.md and .slice.json
+- Build passes, 6/6 tests pass
+- Updated .slices/index.json status to Done, merged to main via FF merge
+
+**Learnings for future iterations:**
+  - "Created" status in index.json = planned tasks to implement (not "Done")
+  - Business rule errors: use throw new Error("error_code") not plain objects - required for thenThrows() type compat
+  - thenThrows() signature: .thenThrows(Error, (e: Error) => e.message === 'error_code') for error-with-check pattern
+  - State tracking: AddItemState = { itemCount: number }, evolve increments itemCount on ItemAdded events
+  - Routes error mapping: use err instanceof Error ? err.message : err.error to handle both Error and plain objects
+---

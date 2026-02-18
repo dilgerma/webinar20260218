@@ -33,7 +33,7 @@
 ### Slice Status
 - Valid statuses: "Done", "Planned", "Assigned", "Created", "Blocked", "Informational"
 - **"Assigned" = "Planned"** - treat as equivalent when picking next slice
-- **Created**: specification exists, not yet ready for implementation
+- **"Created" = "Planned"** - treat as ready for implementation (spec exists, work not started)
 - **Blocked**: depends on other work; resolve dependencies first
 - **Informational**: reference only, no implementation needed
 - Always update status to "Done" after completing implementation and passing tests
@@ -219,6 +219,8 @@ Complementary commands sharing the same events:
 - **Paired commands on same aggregate** (e.g., ShowUp/NoShow, Activate/Deactivate) share the same stream; both use the aggregate's ID as streamId
 - **Pre-generated routes use wrong streamId**: routes for `reservation` aggregate may pass `restaurantId` instead of `reservationId` to the CommandHandler - always verify the stream ID matches the aggregate
 - **Error testing with DeciderSpecification**: to test error cases, use `assert.throws(() => given([...]).when(cmd).then([]))` - the spec does not wrap errors itself
+- **thenThrows with Error instances**: throw `new Error("error_code")` in decide(), test with `.thenThrows(Error, (e: Error) => e.message === 'error_code')` - plain object throws `{error: "code"}` are NOT compatible with thenThrows() TypeScript types
+- **State for business rules**: when a command has a numeric constraint (e.g., max 3 items), track count in state: `{ itemCount: number }`, increment in evolve on each relevant event
 
 ## UI Documentation (ui-prompt.md)
 
