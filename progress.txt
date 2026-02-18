@@ -1,1 +1,27 @@
+## Codebase Patterns
+- Fresh project: ContextEvents.ts must be created in src/events/ before any slice implementation
+- assertNotEmpty is in src/util/assertions.ts (not src/common/assertions.ts)
+- Template routes.ts uses requireRestaurantAccess which does not exist - use requireUser directly
+- No git repo initially - must init before branching
+- npm run build requires `npm install` first (node_modules not committed)
+
 >>> Iteration 1
+
+## [2026-02-18] - Create Todo List
+
+- Initialized git repo and created feature/createtodolist branch
+- Created src/events/ContextEvents.ts with TodoListCreated event type
+- Created src/slices/createtodolist/CreateTodoListCommand.ts with command handler
+- Created src/slices/createtodolist/CreateTodoList.test.ts with 2 test scenarios
+- Created src/slices/createtodolist/routes.ts with POST /api/createtodolist/:id endpoint
+- Created src/slices/createtodolist/ui-prompt.md and .slice.json
+- Build passes, 2/2 tests pass
+- Updated .slices/index.json status to Done
+
+**Learnings for future iterations:**
+  - This is a fresh project - ContextEvents.ts does not exist yet, must create it in src/events/
+  - assertNotEmpty lives in src/util/assertions.ts (not common/assertions.ts like AddLocation template)
+  - Template routes use requireRestaurantAccess (non-existent here) - drop it, use requireUser only
+  - State for simple create commands can be empty {} since no duplicate/conflict checks needed
+  - npm install required before npm run build (fresh project, no node_modules)
+---
